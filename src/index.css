@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --strata-bg: #f4f7f8;
+  --strata-surface: #ffffff;
+  --strata-elevated: #f8fafc;
+  --strata-border: #dbe4ea;
+  --strata-teal: #0d9488;
+  --strata-sky: #0284c7;
+  --strata-amber: #d97706;
+  --strata-coral: #e11d48;
+}
+
+body {
+  background-color: var(--strata-bg);
+  color: #0f172a;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* WCAG 2.4.7 Focus Visible */
+:focus-visible {
+  outline: 2px solid var(--strata-teal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.strata-card {
+  background: #ffffff;
+  border: 1px solid var(--strata-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+}
+
+/* Unified Light-Theme Surface Adaptation for Legacy Dark Utility Classes */
+.strata-light-scope .bg-slate-900\/70,
+.strata-light-scope .bg-slate-900\/60,
+.strata-light-scope .bg-slate-900\/80,
+.strata-light-scope .bg-slate-900\/90,
+.strata-light-scope .bg-slate-900,
+.strata-light-scope .bg-\[\#0b1115\]\/80,
+.strata-light-scope .bg-\[\#0b1115\]\/90,
+.strata-light-scope .bg-\[\#0b1115\]\/70,
+.strata-light-scope .bg-\[\#0b1115\]\/60,
+.strata-light-scope .bg-\[\#121b22\],
+.strata-light-scope .bg-\[\#19252e\] {
+  background-color: #ffffff !important;
+  border-color: #dbe4ea !important;
+}
+
+.strata-light-scope .bg-slate-800\/60,
+.strata-light-scope .bg-slate-800\/40,
+.strata-light-scope .bg-slate-800\/80,
+.strata-light-scope .bg-slate-800\/30,
+.strata-light-scope .bg-slate-800 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+.strata-light-scope .border-slate-800,
+.strata-light-scope .border-slate-800\/80,
+.strata-light-scope .border-slate-800\/70,
+.strata-light-scope .border-slate-700\/50,
+.strata-light-scope .border-slate-700\/60,
+.strata-light-scope .border-slate-700\/40,
+.strata-light-scope .border-slate-700 {
+  border-color: #dbe4ea !important;
+}
+
+.strata-light-scope .text-white {
+  color: #0f172a !important;
+}
+
+.strata-light-scope .text-slate-100,
+.strata-light-scope .text-slate-200 {
+  color: #1e293b !important;
+}
+
+.strata-light-scope .text-slate-300 {
+  color: #334155 !important;
+}
+
+.strata-light-scope .text-slate-400,
+.strata-light-scope .text-slate-500 {
+  color: #475569 !important;
+}
+
+.strata-light-scope .bg-emerald-950\/40,
+.strata-light-scope .bg-emerald-950\/30,
+.strata-light-scope .bg-emerald-950\/20,
+.strata-light-scope .bg-emerald-950\/80,
+.strata-light-scope .bg-emerald-950,
+.strata-light-scope .bg-emerald-900,
+.strata-light-scope .bg-teal-950\/35,
+.strata-light-scope .bg-teal-950 {
+  background-color: #f0fdfa !important;
+  color: #0f766e !important;
+}
+
+.strata-light-scope .text-emerald-400,
+.strata-light-scope .text-emerald-300,
+.strata-light-scope .text-emerald-200,
+.strata-light-scope .text-teal-300,
+.strata-light-scope .text-teal-100\/90 {
+  color: #0f766e !important;
+}
+
+.strata-light-scope .bg-amber-950\/40,
+.strata-light-scope .bg-amber-950\/30,
+.strata-light-scope .bg-amber-950\/90,
+.strata-light-scope .bg-amber-950,
+.strata-light-scope .bg-amber-900 {
+  background-color: #fffbeb !important;
+  color: #b45309 !important;
+}
+
+.strata-light-scope .text-amber-400,
+.strata-light-scope .text-amber-300,
+.strata-light-scope .text-amber-300\/90,
+.strata-light-scope .text-amber-200 {
+  color: #b45309 !important;
+}
+
+.strata-light-scope .bg-red-950\/30,
+.strata-light-scope .bg-red-950\/20,
+.strata-light-scope .bg-red-950\/90,
+.strata-light-scope .bg-red-950,
+.strata-light-scope .bg-red-900,
+.strata-light-scope .bg-rose-950\/40,
+.strata-light-scope .bg-rose-950 {
+  background-color: #fff1f2 !important;
+  color: #be123c !important;
+}
+
+.strata-light-scope .text-red-400,
+.strata-light-scope .text-red-200,
+.strata-light-scope .text-rose-400,
+.strata-light-scope .text-rose-300,
+.strata-light-scope .text-rose-200 {
+  color: #be123c !important;
+}
+
+.strata-light-scope .bg-sky-950\/80,
+.strata-light-scope .bg-sky-950 {
+  background-color: #f0f9ff !important;
+  color: #0369a1 !important;
+}
+
+/* Preserve high-contrast white text on solid primary buttons */
+.strata-light-scope .bg-emerald-600,
+.strata-light-scope .bg-teal-600,
+.strata-light-scope .bg-teal-700 {
+  color: #ffffff !important;
+}
+
+.strata-light-scope .bg-teal-400 {
+  background-color: #0d9488 !important;
+  color: #ffffff !important;
+}
+
+.strata-light-scope .bg-teal-400:hover {
+  background-color: #0f766e !important;
+}
+
+.strata-light-scope .bg-red-900\/60 {
+  background-color: #ffe4e6 !important;
+  color: #9f1239 !important;
+}
+
+.strata-light-scope .bg-emerald-900\/60 {
+  background-color: #ccfbf1 !important;
+  color: #115e59 !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.28s ease-out forwards;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+.font-arabic {
+  font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+}
