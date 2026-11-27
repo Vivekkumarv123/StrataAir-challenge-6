@@ -53,8 +53,8 @@ h1, h2, h3, .font-display {
 .strata-light-scope .bg-\[\#0b1115\]\/60,
 .strata-light-scope .bg-\[\#121b22\],
 .strata-light-scope .bg-\[\#19252e\] {
-  background-color: #ffffff !important;
-  border-color: #dbe4ea !important;
+  background-color: #ffffff;
+  border-color: #dbe4ea;
 }
 
 .strata-light-scope .bg-slate-800\/60,
@@ -62,8 +62,8 @@ h1, h2, h3, .font-display {
 .strata-light-scope .bg-slate-800\/80,
 .strata-light-scope .bg-slate-800\/30,
 .strata-light-scope .bg-slate-800 {
-  background-color: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
 }
 
 .strata-light-scope .border-slate-800,
@@ -73,25 +73,25 @@ h1, h2, h3, .font-display {
 .strata-light-scope .border-slate-700\/60,
 .strata-light-scope .border-slate-700\/40,
 .strata-light-scope .border-slate-700 {
-  border-color: #dbe4ea !important;
+  border-color: #dbe4ea;
 }
 
 .strata-light-scope .text-white {
-  color: #0f172a !important;
+  color: #0f172a;
 }
 
 .strata-light-scope .text-slate-100,
 .strata-light-scope .text-slate-200 {
-  color: #1e293b !important;
+  color: #1e293b;
 }
 
 .strata-light-scope .text-slate-300 {
-  color: #334155 !important;
+  color: #334155;
 }
 
 .strata-light-scope .text-slate-400,
 .strata-light-scope .text-slate-500 {
-  color: #475569 !important;
+  color: #475569;
 }
 
 .strata-light-scope .bg-emerald-950\/40,
@@ -102,8 +102,8 @@ h1, h2, h3, .font-display {
 .strata-light-scope .bg-emerald-900,
 .strata-light-scope .bg-teal-950\/35,
 .strata-light-scope .bg-teal-950 {
-  background-color: #f0fdfa !important;
-  color: #0f766e !important;
+  background-color: #f0fdfa;
+  color: #0f766e;
 }
 
 .strata-light-scope .text-emerald-400,
@@ -111,7 +111,7 @@ h1, h2, h3, .font-display {
 .strata-light-scope .text-emerald-200,
 .strata-light-scope .text-teal-300,
 .strata-light-scope .text-teal-100\/90 {
-  color: #0f766e !important;
+  color: #0f766e;
 }
 
 .strata-light-scope .bg-amber-950\/40,
@@ -119,15 +119,15 @@ h1, h2, h3, .font-display {
 .strata-light-scope .bg-amber-950\/90,
 .strata-light-scope .bg-amber-950,
 .strata-light-scope .bg-amber-900 {
-  background-color: #fffbeb !important;
-  color: #b45309 !important;
+  background-color: #fffbeb;
+  color: #b45309;
 }
 
 .strata-light-scope .text-amber-400,
 .strata-light-scope .text-amber-300,
 .strata-light-scope .text-amber-300\/90,
 .strata-light-scope .text-amber-200 {
-  color: #b45309 !important;
+  color: #b45309;
 }
 
 .strata-light-scope .bg-red-950\/30,
@@ -137,8 +137,8 @@ h1, h2, h3, .font-display {
 .strata-light-scope .bg-red-900,
 .strata-light-scope .bg-rose-950\/40,
 .strata-light-scope .bg-rose-950 {
-  background-color: #fff1f2 !important;
-  color: #be123c !important;
+  background-color: #fff1f2;
+  color: #be123c;
 }
 
 .strata-light-scope .text-red-400,
@@ -146,39 +146,39 @@ h1, h2, h3, .font-display {
 .strata-light-scope .text-rose-400,
 .strata-light-scope .text-rose-300,
 .strata-light-scope .text-rose-200 {
-  color: #be123c !important;
+  color: #be123c;
 }
 
 .strata-light-scope .bg-sky-950\/80,
 .strata-light-scope .bg-sky-950 {
-  background-color: #f0f9ff !important;
-  color: #0369a1 !important;
+  background-color: #f0f9ff;
+  color: #0369a1;
 }
 
 /* Preserve high-contrast white text on solid primary buttons */
 .strata-light-scope .bg-emerald-600,
 .strata-light-scope .bg-teal-600,
 .strata-light-scope .bg-teal-700 {
-  color: #ffffff !important;
+  color: #ffffff;
 }
 
 .strata-light-scope .bg-teal-400 {
-  background-color: #0d9488 !important;
-  color: #ffffff !important;
+  background-color: #0d9488;
+  color: #ffffff;
 }
 
 .strata-light-scope .bg-teal-400:hover {
-  background-color: #0f766e !important;
+  background-color: #0f766e;
 }
 
 .strata-light-scope .bg-red-900\/60 {
-  background-color: #ffe4e6 !important;
-  color: #9f1239 !important;
+  background-color: #ffe4e6;
+  color: #9f1239;
 }
 
 .strata-light-scope .bg-emerald-900\/60 {
-  background-color: #ccfbf1 !important;
-  color: #115e59 !important;
+  background-color: #ccfbf1;
+  color: #115e59;
 }
 
 @keyframes fadeIn {
@@ -199,9 +199,9 @@ h1, h2, h3, .font-display {
 .reduced-motion *,
 .reduced-motion *::before,
 .reduced-motion *::after {
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
+  animation-duration: 0.001ms;
+  animation-iteration-count: 1;
+  transition-duration: 0.001ms;
 }
 
 .font-arabic {

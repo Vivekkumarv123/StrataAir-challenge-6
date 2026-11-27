@@ -3,7 +3,7 @@
 // StrataAir Command Header, Zone Quick-Switcher, and Accessible Tablist
 // ============================================================
 
-import { memo, useCallback, type KeyboardEvent } from 'react';
+import { memo, useCallback, useMemo, type KeyboardEvent } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { TabId, Language, AccessibilityMode } from '@/types';
 import { TRANSLATIONS } from '@/lib/constants';
@@ -26,14 +26,17 @@ export const Header = memo(function Header() {
   const aqiColor = getAQIColor(selectedZone.aqi);
   const freshness = formatDataFreshness(selectedZone.lastUpdated);
 
-  const tabs = [
-    { id: TabId.Dashboard, label: t.tabDashboard || 'Air Telemetry', badge: 'Live' },
-    { id: TabId.Planner, label: t.tabPlanner || 'Exposure Planner', badge: 'New' },
-    { id: TabId.Routine, label: t.tabRoutine || 'Routine Optimizer' },
-    { id: TabId.Transit, label: t.tabTransit || 'Low-Emission Transit' },
-    { id: TabId.IAQ, label: t.tabIAQ || 'Indoor Air & Hacks' },
-    { id: TabId.Community, label: t.tabCommunity || 'Community Action' },
-  ];
+  const tabs = useMemo(
+    () => [
+      { id: TabId.Dashboard, label: t.tabDashboard || 'Air Telemetry', badge: 'Live' },
+      { id: TabId.Planner, label: t.tabPlanner || 'Exposure Planner', badge: 'New' },
+      { id: TabId.Routine, label: t.tabRoutine || 'Routine Optimizer' },
+      { id: TabId.Transit, label: t.tabTransit || 'Low-Emission Transit' },
+      { id: TabId.IAQ, label: t.tabIAQ || 'Indoor Air & Hacks' },
+      { id: TabId.Community, label: t.tabCommunity || 'Community Action' },
+    ],
+    [t]
+  );
 
   const handleTabKeyDown = useCallback(
     (e: KeyboardEvent<HTMLButtonElement>, index: number) => {

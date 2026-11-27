@@ -1,7 +1,6 @@
 // ============================================================
 // src/lib/compute/exposurePlanner.ts
 // Deterministic Personal Pollution Exposure Planner engine
-// Models relative PM2.5 inhaled dose across daily schedule blocks
 // ============================================================
 
 import type {
@@ -12,72 +11,9 @@ import type {
   ExposurePlanResult,
 } from '@/types';
 import { assertFiniteNumber } from './asserts';
+import { SCHEDULE_MODE_FACTORS, DEFAULT_SCHEDULE_BLOCKS } from './exposureConstants';
 
-interface ModeFactor {
-  ventilationM3H: number;
-  penetrationFactor: number;
-  label: string;
-}
-
-export const SCHEDULE_MODE_FACTORS: Record<ScheduleEnvironmentMode, ModeFactor> = {
-  walking: { ventilationM3H: 1.2, penetrationFactor: 1.0, label: 'Unshielded Walking' },
-  cycling: { ventilationM3H: 2.2, penetrationFactor: 1.0, label: 'Outdoor Cycling' },
-  metro: { ventilationM3H: 0.7, penetrationFactor: 0.25, label: 'Underground Metro' },
-  'diesel-bus': { ventilationM3H: 0.7, penetrationFactor: 0.85, label: 'Diesel Bus' },
-  'electric-bus': { ventilationM3H: 0.7, penetrationFactor: 0.65, label: 'Electric Bus' },
-  'ev-car': { ventilationM3H: 0.6, penetrationFactor: 0.2, label: 'HEPA-Filtered EV' },
-  'gas-car': { ventilationM3H: 0.6, penetrationFactor: 0.55, label: 'Gasoline Car' },
-  'indoor-unfiltered': { ventilationM3H: 0.5, penetrationFactor: 0.65, label: 'Indoor (Unfiltered)' },
-  'indoor-hepa': { ventilationM3H: 0.5, penetrationFactor: 0.2, label: 'Indoor (HEPA / DIY Box)' },
-};
-
-export const DEFAULT_SCHEDULE_BLOCKS: ScheduleBlock[] = [
-  {
-    id: 'blk-morning-commute',
-    label: 'Morning Commute',
-    startHour: 8,
-    endHour: 9,
-    activityType: 'commute',
-    mode: 'diesel-bus',
-    flexibleTiming: false,
-  },
-  {
-    id: 'blk-work-indoor',
-    label: 'Work / Study Indoors',
-    startHour: 9,
-    endHour: 13,
-    activityType: 'indoor-work',
-    mode: 'indoor-unfiltered',
-    flexibleTiming: false,
-  },
-  {
-    id: 'blk-outdoor-errand',
-    label: 'Outdoor Walk / Errands',
-    startHour: 18,
-    endHour: 19,
-    activityType: 'outdoor-activity',
-    mode: 'walking',
-    flexibleTiming: true,
-  },
-  {
-    id: 'blk-evening-commute',
-    label: 'Evening Commute',
-    startHour: 17,
-    endHour: 18,
-    activityType: 'commute',
-    mode: 'walking',
-    flexibleTiming: false,
-  },
-  {
-    id: 'blk-evening-home',
-    label: 'Evening Home Time',
-    startHour: 19,
-    endHour: 22,
-    activityType: 'indoor-home',
-    mode: 'indoor-unfiltered',
-    flexibleTiming: false,
-  },
-];
+export { SCHEDULE_MODE_FACTORS, DEFAULT_SCHEDULE_BLOCKS };
 
 export function formatDataFreshness(lastUpdatedMs: number, nowMs = Date.now()): {
   label: string;
@@ -95,15 +31,9 @@ export function formatDataFreshness(lastUpdatedMs: number, nowMs = Date.now()): 
 }
 
 export function getDiurnalMultiplier(hour: number, inversionRisk: boolean): number {
-  if (hour >= 6 && hour <= 10) {
-    return inversionRisk ? 1.15 : 1.0;
-  }
-  if (hour >= 12 && hour <= 16) {
-    return 0.7;
-  }
-  if (hour >= 17 && hour <= 20) {
-    return 1.05;
-  }
+  if (hour >= 6 && hour <= 10) return inversionRisk ? 1.15 : 1.0;
+  if (hour >= 12 && hour <= 16) return 0.7;
+  if (hour >= 17 && hour <= 20) return 1.05;
   return 0.9;
 }
 
@@ -119,8 +49,7 @@ export function calculateBlockDoseUg(block: ScheduleBlock, zone: UrbanZone): num
   const midHour = (block.startHour + block.endHour) / 2;
   const diurnal = getDiurnalMultiplier(midHour, zone.inversionRisk);
   const factor = SCHEDULE_MODE_FACTORS[block.mode] || SCHEDULE_MODE_FACTORS['indoor-unfiltered'];
-  const dose = durationHours * zone.pm25 * diurnal * factor.penetrationFactor * factor.ventilationM3H;
-  return Math.round(dose * 10) / 10;
+  return Math.round(durationHours * zone.pm25 * diurnal * factor.penetrationFactor * factor.ventilationM3H * 10) / 10;
 }
 
 function recommendBlockAdjustment(
@@ -154,13 +83,13 @@ function recommendBlockAdjustment(
           : `Shift "${block.label}" to midday window (${formatHourRange(recStart, recEnd)})`,
       why:
         recMode === 'indoor-hepa'
-          ? `Zone AQI (${zone.aqi}) is in a severe range; vigorous or unshielded outdoor activity elevates inhaled PM2.5.`
-          : `Midday solar convection (13:00–16:00) weakens thermal inversions and disperses surface PM2.5 compared to morning/evening peaks.`,
-      impactNote: 'Lowers estimated inhaled PM2.5 dose during this block by avoiding peak stagnation hours.',
+          ? `Zone AQI (${zone.aqi}) is in a severe range; unshielded outdoor activity elevates inhaled PM2.5.`
+          : 'Midday solar convection (13:00–16:00) weakens thermal inversions and disperses surface PM2.5.',
+      impactNote: 'Lowers estimated inhaled PM2.5 dose by avoiding peak stagnation hours.',
     };
   }
 
-  if (block.activityType === 'commute' && (block.mode === 'walking' || block.mode === 'cycling' || block.mode === 'diesel-bus' || block.mode === 'gas-car') && highPollution) {
+  if (block.activityType === 'commute' && ['walking', 'cycling', 'diesel-bus', 'gas-car'].includes(block.mode) && highPollution) {
     const routeHint = cleanRoute && cleanRoute.pathLabels.length > 1
       ? ` via clean corridor (${cleanRoute.pathLabels.join(' → ')})`
       : '';
@@ -191,7 +120,7 @@ function recommendBlockAdjustment(
     recommendedEndHour: block.endHour,
     recommendedMode: block.mode,
     action: `Keep "${block.label}" as scheduled${confidenceSuffix}`,
-    why: `Current timing and mode (${SCHEDULE_MODE_FACTORS[block.mode].label}) already align with lower-exposure practices for this block.`,
+    why: `Current timing and mode (${SCHEDULE_MODE_FACTORS[block.mode].label}) already align with lower-exposure practices.`,
     impactNote: 'Maintains baseline exposure; use a well-fitted N95/FFP2 respirator if stepping outdoors during spikes.',
   };
 }
@@ -203,27 +132,21 @@ export function buildDeterministicExposurePlan(
 ): ExposurePlanResult {
   const safeBlocks = blocks.length > 0 ? blocks : DEFAULT_SCHEDULE_BLOCKS;
   const freshness = formatDataFreshness(zone.lastUpdated);
-  const confidenceLevel: 'high' | 'moderate' | 'low' =
-    freshness.ageMinutes <= 15 ? 'moderate' : 'low';
+  const confidence: 'moderate' | 'low' = freshness.ageMinutes <= 15 ? 'moderate' : 'low';
   const confidenceReason =
     freshness.ageMinutes <= 15
-      ? 'Moderate confidence: based on deterministic ventilation/filtration equations and current zone telemetry, but indoor sealing and individual breathing rates vary.'
-      : 'Low confidence: zone telemetry is over 15 minutes old; refresh or verify local station readings before acting.';
+      ? 'Moderate confidence: based on deterministic ventilation/filtration equations and current zone telemetry, though indoor sealing varies.'
+      : 'Low confidence: zone telemetry is over 15 minutes old; verify local station readings before acting.';
 
   const comparisons: ExposureComparisonRow[] = safeBlocks.map((block) => {
     const originalDoseUg = calculateBlockDoseUg(block, zone);
     const rec = recommendBlockAdjustment(block, zone, freshness.ageMinutes, cleanRoute);
-    const recommendedBlock: ScheduleBlock = {
-      ...block,
-      startHour: rec.recommendedStartHour,
-      endHour: rec.recommendedEndHour,
-      mode: rec.recommendedMode,
-    };
-    const recommendedDoseUg = calculateBlockDoseUg(recommendedBlock, zone);
+    const recommendedDoseUg = calculateBlockDoseUg(
+      { ...block, startHour: rec.recommendedStartHour, endHour: rec.recommendedEndHour, mode: rec.recommendedMode },
+      zone
+    );
     const relativeChangePercent =
-      originalDoseUg > 0
-        ? Math.round(((recommendedDoseUg - originalDoseUg) / originalDoseUg) * 100)
-        : 0;
+      originalDoseUg > 0 ? Math.round(((recommendedDoseUg - originalDoseUg) / originalDoseUg) * 100) : 0;
 
     return {
       blockId: block.id,
@@ -241,16 +164,14 @@ export function buildDeterministicExposurePlan(
         exposureOrEmissionImpact: rec.impactNote,
         assumptionsAndLimitations:
           'Assumes average adult ventilation rates (0.5–2.2 m³/h), typical metro/HEPA penetration factors (0.20–0.25), and uniform zone PM2.5.',
-        confidence: confidenceLevel,
+        confidence,
         confidenceReason,
       },
     };
   });
 
-  const originalTotalDoseUg =
-    Math.round(comparisons.reduce((acc, r) => acc + r.originalDoseUg, 0) * 10) / 10;
-  const recommendedTotalDoseUg =
-    Math.round(comparisons.reduce((acc, r) => acc + r.recommendedDoseUg, 0) * 10) / 10;
+  const originalTotalDoseUg = Math.round(comparisons.reduce((acc, r) => acc + r.originalDoseUg, 0) * 10) / 10;
+  const recommendedTotalDoseUg = Math.round(comparisons.reduce((acc, r) => acc + r.recommendedDoseUg, 0) * 10) / 10;
   const relativeReductionPercent =
     originalTotalDoseUg > 0
       ? Math.max(0, Math.round(((originalTotalDoseUg - recommendedTotalDoseUg) / originalTotalDoseUg) * 100))
